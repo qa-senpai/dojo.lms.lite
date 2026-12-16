@@ -55,7 +55,7 @@ jobs:
       - name: Run SQLite integration tests
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: npm run test:integration
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: unit-coverage
@@ -161,7 +161,7 @@ jobs:
         env:
           PLAYWRIGHT_HTML_OUTPUT_DIR: playwright-report/accessibility
         run: npm run test:accessibility -- --output test-results/accessibility
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}
         with:
           name: playwright-results
@@ -174,7 +174,7 @@ jobs:
         run: |
           npm run package:standalone
           tar -czf dojo-lms-lite-linux-x64.tar.gz -C release .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: ${{ github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
         with:
           name: dojo-lms-lite-linux-x64
